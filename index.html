@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>Bayu Taqyuddin | TKJ Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+ --bg:#080b12;
+ --panel:#101722;
+ --blue:#00c8ff;
+ --silver:#dce5f0;
+ --muted:#98a6b9;
+ --border:rgba(255,255,255,.09);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Poppins,sans-serif;
+ overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+#particles{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:-2;pointer-events:none;
+}
+
+.glow-bg{
+ position:fixed;width:400px;height:400px;
+ border-radius:50%;filter:blur(130px);
+ background:rgba(0,150,255,.12);
+ z-index:-1;pointer-events:none;
+ top:20%;left:30%;
+}
+
+.container{width:85%;max-width:1200px;margin:auto}
+
+/* PRELOADER */
+#loader{
+ position:fixed;inset:0;background:#080b12;
+ z-index:9999;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ transition:.6s;
+}
+
+.loader-logo{
+ font:800 35px Orbitron;color:var(--blue);
+ letter-spacing:5px;
+ animation:pulse 1s infinite alternate;
+}
+
+.loader-line{
+ width:160px;height:3px;background:#222;
+ margin-top:20px;overflow:hidden;
+}
+
+.loader-line:after{
+ content:"";display:block;width:40%;height:100%;
+ background:var(--blue);animation:loading 1s infinite;
+}
+
+/* NAVBAR */
+nav{
+ position:fixed;top:0;left:0;width:100%;
+ padding:20px 7%;display:flex;
+ justify-content:space-between;align-items:center;
+ background:rgba(8,11,18,.8);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--border);
+ z-index:1000;
+}
+
+.logo{
+ font:800 23px Orbitron;
+ letter-spacing:2px;
+}
+
+.logo span{color:var(--blue)}
+
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{
+ font-size:12px;color:#c0cbd9;
+ transition:.3s;
+}
+.nav-links a:hover{color:var(--blue)}
+
+.menu-btn{
+ display:none;background:none;color:white;
+ border:0;font-size:23px;
+}
+
+/* HERO */
+.hero{
+ min-height:100vh;display:flex;
+ align-items:center;justify-content:space-between;
+ padding:140px 8% 80px;gap:50px;
+}
+
+.hero-content{max-width:650px}
+
+.eyebrow{
+ color:var(--blue);font-size:12px;
+ letter-spacing:4px;margin-bottom:25px;
+}
+
+.hero h1{
+ font-size:clamp(42px,6vw,75px);
+ font-weight:800;line-height:1.2;
+}
+
+.hero h1 span{
+ color:var(--blue);
+ text-shadow:0 0 30px rgba(0,200,255,.35);
+}
+
+.hero h2{
+ font-size:22px;margin:18px 0;
+ color:var(--silver);
+}
+
+.typing{
+ color:var(--blue);
+ border-right:2px solid var(--blue);
+ padding-right:5px;
+}
+
+.hero p{
+ color:var(--muted);font-size:14px;
+ line-height:2;margin-bottom:30px;
+ max-width:550px;
+}
+
+.buttons{display:flex;gap:15px;flex-wrap:wrap}
+
+.btn{
+ padding:13px 25px;border-radius:5px;
+ display:inline-flex;align-items:center;
+ gap:10px;font-size:12px;font-weight:600;
+ transition:.3s;
+}
+
+.btn-primary{
+ background:var(--blue);color:#06111b;
+ box-shadow:0 0 25px rgba(0,200,255,.2);
+}
+
+.btn-outline{
+ border:1px solid var(--blue);color:var(--blue);
+}
+
+.btn:hover{transform:translateY(-5px);box-shadow:0 0 25px #00c8ff55}
+
+/* PROFILE */
+.profile-area{
+ width:350px;height:350px;position:relative;
+ display:grid;place-items:center;flex-shrink:0;
+}
+
+.profile-ring{
+ position:absolute;width:330px;height:330px;
+ border:1px solid rgba(0,200,255,.5);
+ border-radius:50%;animation:rotate 15s linear infinite;
+}
+
+.profile-ring:after{
+ content:"";position:absolute;top:35px;left:30px;
+ width:12px;height:12px;border-radius:50%;
+ background:var(--blue);box-shadow:0 0 20px var(--blue);
+}
+
+.profile-photo{
+ width:260px;height:260px;border-radius:50%;
+ overflow:hidden;border:3px solid var(--blue);
+ box-shadow:0 0 50px #00c8ff30;
+ background:linear-gradient(145deg,#132b43,#080b12);
+ display:grid;place-items:center;
+}
+
+.profile-photo img{
+ width:100%;height:100%;object-fit:cover;
+}
+
+.profile-placeholder{
+ text-align:center;color:var(--blue);
+}
+
+.profile-placeholder i{font-size:75px}
+.profile-placeholder p{font-size:11px;margin-top:10px}
+
+/* SECTIONS */
+section:not(.hero){
+ padding:100px 8%;
+}
+
+.section-heading{text-align:center;margin-bottom:55px}
+
+.section-heading small{
+ color:var(--blue);letter-spacing:4px;font-size:11px;
+}
+
+.section-heading h2{
+ font-size:36px;margin:10px 0;
+}
+
+.section-heading h2 span{color:var(--blue)}
+
+.section-heading p{
+ color:var(--muted);font-size:13px;
+}
+
+/* ABOUT */
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:35px;align-items:center;
+}
+
+.panel{
+ background:linear-gradient(145deg,#121c29,#0c121d);
+ border:1px solid var(--border);
+ border-radius:15px;padding:30px;
+ transition:.4s;
+}
+
+.panel:hover{
+ border-color:#00c8ff88;
+ transform:translateY(-5px);
+}
+
+.about-text p{
+ color:var(--muted);font-size:13px;
+ line-height:2;margin:15px 0;
+}
+
+.info-row{
+ display:flex;justify-content:space-between;
+ gap:15px;padding:12px 0;
+ border-bottom:1px solid var(--border);
+ font-size:12px;
+}
+
+.info-row span:first-child{color:var(--muted)}
+.info-row span:last-child{color:var(--blue);text-align:right}
+
+/* STATISTICS */
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:18px;margin-top:30px;
+}
+
+.stat{
+ text-align:center;padding:25px 10px;
+ border:1px solid var(--border);
+ border-radius:12px;background:#101722;
+}
+
+.stat h3{font:700 28px Orbitron;color:var(--blue)}
+.stat p{font-size:11px;color:var(--muted);margin-top:8px}
+
+/* SKILLS */
+.skill-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.skill-card{
+ background:#101722;padding:27px;
+ border:1px solid var(--border);border-radius:12px;
+ transition:.4s;
+}
+
+.skill-card:hover{
+ border-color:var(--blue);
+ transform:translateY(-8px);
+}
+
+.skill-icon{
+ font-size:35px;color:var(--blue);
+ margin-bottom:20px;
+}
+
+.skill-card h3{font-size:16px;margin-bottom:10px}
+.skill-card p{font-size:12px;color:var(--muted);line-height:1.8}
+
+.progress{
+ height:5px;background:#26313e;
+ margin-top:18px;border-radius:10px;overflow:hidden;
+}
+
+.progress span{
+ display:block;height:100%;width:0;
+ background:var(--blue);
+ box-shadow:0 0 10px var(--blue);
+ transition:width 1.5s ease;
+}
+
+/* NETWORK TOPOLOGY */
+.network-panel{
+ background:#0c1420;border:1px solid var(--border);
+ border-radius:15px;padding:25px;
+ overflow:hidden;
+}
+
+.network-info{
+ text-align:center;color:var(--muted);
+ font-size:12px;margin-bottom:20px;
+}
+
+.network-map{
+ position:relative;min-height:350px;
+ display:flex;align-items:center;justify-content:center;
+}
+
+.network-lines{
+ position:absolute;width:100%;height:100%;
+ inset:0;pointer-events:none;
+}
+
+.network-lines line{
+ stroke:var(--blue);stroke-width:1.5;
+ stroke-dasharray:7 6;
+ animation:dash 2s linear infinite;
+}
+
+.net-node{
+ position:absolute;z-index:2;
+ background:#14283d;border:1px solid var(--blue);
+ border-radius:12px;padding:15px 18px;
+ text-align:center;min-width:90px;
+ cursor:pointer;transition:.3s;
+ box-shadow:0 0 20px #00c8ff18;
+}
+
+.net-node i{display:block;color:var(--blue);font-size:22px;margin-bottom:8px}
+.net-node small{font-size:10px}
+.net-node:hover,.net-node.active{
+ background:#075075;box-shadow:0 0 25px #00c8ff55;
+ transform:scale(1.08);
+}
+
+.router{top:42%;left:40%}
+.server{top:5%;left:40%}
+.pc1{bottom:5%;left:10%}
+.pc2{bottom:5%;left:40%}
+.pc3{bottom:5%;right:10%}
+
+#nodeInfo{
+ text-align:center;color:var(--blue);
+ font-size:12px;margin-top:20px;min-height:20px;
+}
+
+/* PROJECTS */
+.project-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.project-card{
+ border:1px solid var(--border);
+ background:#101722;border-radius:12px;
+ overflow:hidden;transition:.4s;
+}
+
+.project-card:hover{
+ transform:translateY(-8px);
+ border-color:var(--blue);
+}
+
+.project-art{
+ height:170px;display:grid;place-items:center;
+ background:radial-gradient(circle,#15334b,#0c121d);
+ font-size:55px;color:var(--blue);
+}
+
+.project-content{padding:22px}
+.project-content h3{font-size:15px;margin-bottom:10px}
+.project-content p{font-size:12px;color:var(--muted);line-height:1.8}
+.project-content span{
+ display:inline-block;margin-top:15px;
+ color:var(--blue);font-size:10px;
+}
+
+/* GALLERY */
+.gallery{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+
+.gallery-item{
+ min-height:180px;border-radius:12px;
+ background:linear-gradient(145deg,#142b40,#0c121d);
+ border:1px solid var(--border);
+ display:grid;place-items:center;
+ overflow:hidden;position:relative;
+ transition:.3s;
+}
+
+.gallery-item:hover{
+ transform:scale(1.03);
+ border-color:var(--blue);
+}
+
+.gallery-item i{font-size:45px;color:var(--blue)}
+.gallery-item p{
+ position:absolute;bottom:12px;
+ font-size:11px;color:var(--silver);
+}
+
+/* CONTACT */
+.contact-box{
+ text-align:center;max-width:700px;
+ margin:auto;padding:45px;
+ background:linear-gradient(145deg,#122033,#0c121d);
+ border:1px solid #00c8ff44;border-radius:18px;
+}
+
+.contact-box h2{font-size:30px}
+.contact-box h2 span{color:var(--blue)}
+.contact-box p{color:var(--muted);font-size:13px;margin:15px 0 30px}
+
+.socials{
+ display:flex;justify-content:center;
+ gap:15px;margin-top:25px;flex-wrap:wrap;
+}
+
+.socials a{
+ width:45px;height:45px;display:grid;
+ place-items:center;border:1px solid var(--border);
+ border-radius:50%;color:var(--blue);
+ transition:.3s;
+}
+
+.socials a:hover{
+ background:var(--blue);color:#06111b;
+ transform:translateY(-5px);
+}
+
+/* FOOTER */
+footer{
+ padding:30px 8%;text-align:center;
+ border-top:1px solid var(--border);
+ color:var(--muted);font-size:11px;
+}
+
+footer span{color:var(--blue)}
+
+/* REVEAL */
+.reveal{
+ opacity:0;transform:translateY(35px);
+ transition:opacity .8s,transform .8s;
+}
+
+.reveal.show{opacity:1;transform:translateY(0)}
+
+.back-top{
+ position:fixed;bottom:25px;right:25px;
+ width:42px;height:42px;border-radius:50%;
+ display:grid;place-items:center;
+ background:var(--blue);color:#06111b;
+ z-index:99;opacity:0;pointer-events:none;
+ transition:.3s;
+}
+
+.back-top.show{opacity:1;pointer-events:auto}
+
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes dash{to{stroke-dashoffset:-26}}
+@keyframes pulse{to{text-shadow:0 0 25px var(--blue)}}
+@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+ .hero{flex-direction:column;text-align:center;padding-top:150px}
+ .hero p{margin-left:auto;margin-right:auto}
+ .buttons{justify-content:center}
+ .profile-area{margin-top:20px}
+ .about-grid{grid-template-columns:1fr}
+ .skill-grid,.project-grid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+ .container{width:90%}
+ nav{padding:17px 5%}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;position:absolute;top:70px;left:0;
+  width:100%;padding:25px;
+  background:#0b111d;flex-direction:column;
+  text-align:center;gap:23px;
+ }
+ .nav-links.open{display:flex}
+ .hero{padding-left:6%;padding-right:6%}
+ .hero h1{font-size:45px}
+ .profile-area{transform:scale(.85);margin:-10px 0}
+ section:not(.hero){padding:75px 6%}
+ .section-heading h2{font-size:29px}
+ .skill-grid,.project-grid,.gallery{grid-template-columns:1fr}
+ .network-map{min-height:310px;transform:scale(.85)}
+ .net-node{min-width:75px;padding:12px 8px}
+ .contact-box{padding:30px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+ <div class="loader-logo">BAYU.</div>
+ <div class="loader-line"></div>
+</div>
+
+<div class="glow-bg"></div>
+<canvas id="particles"></canvas>
+
+<!-- NAVIGATION -->
+<nav>
+ <a href="#home" class="logo">BAYU<span>.</span></a>
+
+ <ul class="nav-links" id="navLinks">
+  <li><a href="#home">HOME</a></li>
+  <li><a href="#about">ABOUT</a></li>
+  <li><a href="#skills">SKILLS</a></li>
+  <li><a href="#network">NETWORK</a></li>
+  <li><a href="#projects">PROJECTS</a></li>
+  <li><a href="#contact">CONTACT</a></li>
+ </ul>
+
+ <button class="menu-btn" id="menuBtn" aria-label="Buka menu">
+  <i class="fa-solid fa-bars"></i>
+ </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="hero-content reveal show">
+  <div class="eyebrow">WELCOME TO MY DIGITAL WORLD</div>
+
+  <h1>HELLO,<br>I'M <span>BAYU.</span></h1>
+
+  <h2>I'm a <span class="typing" id="typing"></span></h2>
+
+  <p>
+   Saya M Bayu Taqyuddin, siswa SMK Bina Mandiri Multimedia
+   jurusan Teknik Komputer dan Jaringan. Saya tertarik
+   mengeksplorasi dunia teknologi, jaringan komputer,
+   server, dan pengembangan website.
+  </p>
+
+  <div class="buttons">
+   <a href="#projects" class="btn btn-primary">
+    <i class="fa-solid fa-code"></i> EXPLORE PROJECT
+   </a>
+   <a href="#contact" class="btn btn-outline">
+    <i class="fa-regular fa-envelope"></i> CONTACT ME
+   </a>
+  </div>
+ </div>
+
+ <div class="profile-area reveal show">
+  <div class="profile-ring"></div>
+  <div class="profile-photo">
+   <!-- GANTI foto.jpg DENGAN FOTO PROFIL LU -->
+   <img src="foto.jpg" alt="Foto profil Bayu"
+    onerror="this.style.display='none';document.getElementById('placeholder').style.display='block'">
+   <div class="profile-placeholder" id="placeholder" style="display:none">
+    <i class="fa-solid fa-user-astronaut"></i>
+    <p>YOUR PHOTO HERE</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+ <div class="section-heading reveal">
+  <small>INTRODUCTION</small>
+  <h2>ABOUT <span>ME</span></h2>
+  <p>Discover my story and background</p>
+ </div>
+
+ <div class="about-grid">
+  <div class="panel about-text reveal">
+   <h3>Who Am I?</h3>
+   <p>
+    Halo! Saya Bayu, seorang siswa kelas XI TKJ di SMK Bina Mandiri
+    Multimedia. Saya memiliki minat besar terhadap teknologi informasi,
+    khususnya jaringan komputer dan infrastruktur server.
+   </p>
+   <p>
+    Saya terus mengembangkan kemampuan melalui pembelajaran,
+    praktik, eksperimen, dan berbagai proyek teknologi.
+    Bagi saya, teknologi adalah ruang untuk terus berkembang
+    dan menciptakan sesuatu yang bermanfaat.
+   </p>
+  </div>
+
+  <div class="panel reveal">
+   <h3 style="margin-bottom:15px">Personal Information</h3>
+   <div class="info-row"><span>Nama</span><span>M Bayu Taqyuddin</span></div>
+   <div class="info-row"><span>Panggilan</span><span>Bayu</span></div>
+   <div class="info-row"><span>Sekolah</span><span>SMK BM3</span></div>
+   <div class="info-row"><span>Jurusan</span><span>Teknik Komputer dan Jaringan</span></div>
+   <div class="info-row"><span>Kelas</span><span>XI TKJ</span></div>
+   <div class="info-row"><span>Interest</span><span>IT & Networking</span></div>
+  </div>
+ </div>
+
+ <div class="stats reveal">
+  <div class="stat"><h3>01</h3><p>IT Enthusiast</p></div>
+  <div class="stat"><h3>03</h3><p>Technology Fields</p></div>
+  <div class="stat"><h3>XI</h3><p>TKJ Student</p></div>
+  <div class="stat"><h3>∞</h3><p>Learning Journey</p></div>
+ </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+ <div class="section-heading reveal">
+  <small>MY EXPERTISE</small>
+  <h2>MY <span>SKILLS</span></h2>
+  <p>Technologies I am currently learning</p>
+ </div>
+
+ <div class="skill-grid">
+  <div class="skill-card reveal">
+   <div class="skill-icon"><i class="fa-solid fa-network-wired"></i></div>
+   <h3>Computer Networking</h3>
+   <p>IP Address, subnetting, VLAN, router, switch dan topologi jaringan.</p>
+   <div class="progress"><span data-width="75%"></span></div>
+  </div>
+
+  <div class="skill-card reveal">
+   <div class="skill-icon"><i class="fa-brands fa-linux"></i></div>
+   <h3>Linux Administration</h3>
+   <p>Linux Debian, terminal, SSH, DHCP, FTP dan konfigurasi server.</p>
+   <div class="progress"><span data-width="65%"></span></div>
+  </div>
+
+  <div class="skill-card reveal">
+   <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+   <h3>Web Development</h3>
+   <p>HTML, CSS, JavaScript dan pembuatan website modern.</p>
+   <div class="progress"><span data-width="70%"></span></div>
+  </div>
+
+  <div class="skill-card reveal">
+   <div class="skill-icon"><i class="fa-solid fa-server"></i></div>
+   <h3>Server Management</h3>
+   <p>Web server, layanan jaringan, dan administrasi server.</p>
+   <div class="progress"><span data-width="60%"></span></div>
+  </div>
+
+  <div class="skill-card reveal">
+   <div class="skill-icon"><i class="fa-solid fa-shield-halved"></i></div>
+   <h3>Cyber Security</h3>
+   <p>Dasar keamanan jaringan, firewall dan proteksi server.</p>
+   <div class="progress"><span data-width="50%"></span></div>
+  </div>
+
+  <div class="skill-card reveal">
+   <div class="skill-icon"><i class="fa-solid fa-computer"></i></div>
+   <h3>Computer Hardware</h3>
+   <p>Perakitan komputer, instalasi OS dan troubleshooting dasar.</p>
+   <div class="progress"><span data-width="70%"></span></div>
+  </div>
+ </div>
+ <p style="text-align:center;color:#77889c;font-size:10px;margin-top:20px">
+  *Persentase merupakan ilustrasi tingkat pembelajaran, bukan sertifikasi kemampuan.
+ </p>
+</section>
+
+<!-- NETWORK TOPOLOGY -->
+<section id="network">
+ <div class="section-heading reveal">
+  <small>NETWORK ENGINEERING</small>
+  <h2>NETWORK <span>TOPOLOGY</span></h2>
+  <p>Interactive network architecture simulation</p>
+ </div>
+
+ <div class="network-panel reveal">
+  <p class="network-info">Klik perangkat untuk melihat fungsinya</p>
+
+  <div class="network-map">
+   <svg class="network-lines" viewBox="0 0 600 350" preserveAspectRatio="none">
+    <line x1="300" y1="55" x2="300" y2="150"/>
+    <line x1="300" y1="170" x2="90" y2="295"/>
+    <line x1="300" y1="170" x2="300" y2="295"/>
+    <line x1="300" y1="170" x2="510" y2="295"/>
+   </svg>
+
+   <div class="net-node server" data-info="SERVER: Menyediakan layanan jaringan seperti DHCP, DNS, dan Web Server.">
+    <i class="fa-solid fa-server"></i><small>SERVER</small>
+   </div>
+
+   <div class="net-node router active" data-info="ROUTER: Menghubungkan jaringan berbeda dan meneruskan paket data.">
+    <i class="fa-solid fa-wifi"></i><small>ROUTER</small>
+   </div>
+
+   <div class="net-node pc1" data-info="CLIENT 01: Perangkat pengguna yang terhubung ke jaringan.">
+    <i class="fa-solid fa-desktop"></i><small>CLIENT 01</small>
+   </div>
+
+   <div class="net-node pc2" data-info="CLIENT 02: Perangkat pengguna yang menerima layanan jaringan.">
+    <i class="fa-solid fa-laptop"></i><small>CLIENT 02</small>
+   </div>
+
+   <div class="net-node pc3" data-info="CLIENT 03: Perangkat pengguna yang terhubung melalui infrastruktur jaringan.">
+    <i class="fa-solid fa-computer"></i><small>CLIENT 03</small>
+   </div>
+  </div>
+
+  <div id="nodeInfo">ROUTER: Menghubungkan jaringan berbeda dan meneruskan paket data.</div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+ <div class="section-heading reveal">
+  <small>MY WORK</small>
+  <h2>MY <span>PROJECTS</span></h2>
+  <p>Technology projects and learning activities</p>
+ </div>
+
+ <div class="project-grid">
+  <div class="project-card reveal">
+   <div class="project-art"><i class="fa-solid fa-globe"></i></div>
+   <div class="project-content">
+    <h3>Personal Portfolio Website</h3>
+    <p>Website profil pribadi menggunakan HTML, CSS dan JavaScript.</p>
+    <span>HTML • CSS • JAVASCRIPT</span>
+   </div>
+  </div>
+
+  <div class="project-card reveal">
+   <div class="project-art"><i class="fa-solid fa-network-wired"></i></div>
+   <div class="project-content">
+    <h3>Network Configuration</h3>
+    <p>Simulasi perancangan dan konfigurasi jaringan komputer.</p>
+    <span>NETWORKING • TOPOLOGY</span>
+   </div>
+  </div>
+
+  <div class="project-card reveal">
+   <div class="project-art"><i class="fa-brands fa-linux"></i></div>
+   <div class="project-content">
+    <h3>Linux Server Administration</h3>
+    <p>Eksperimen konfigurasi layanan server menggunakan Linux Debian.</p>
+    <span>LINUX • SERVER</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+ <div class="section-heading reveal">
+  <small>MY ACTIVITIES</small>
+  <h2>TKJ <span>GALLERY</span></h2>
+  <p>Documentation of my learning journey</p>
+ </div>
+
+ <div class="gallery">
+  <div class="gallery-item reveal">
+   <i class="fa-solid fa-network-wired"></i>
+   <p>Network Practice</p>
+  </div>
+  <div class="gallery-item reveal">
+   <i class="fa-solid fa-server"></i>
+   <p>Server Configuration</p>
+  </div>
+  <div class="gallery-item reveal">
+   <i class="fa-solid fa-computer"></i>
+   <p>Computer Assembly</p>
+  </div>
+  <div class="gallery-item reveal">
+   <i class="fa-brands fa-linux"></i>
+   <p>Linux Administration</p>
+  </div>
+  <div class="gallery-item reveal">
+   <i class="fa-solid fa-code"></i>
+   <p>Web Development</p>
+  </div>
+  <div class="gallery-item reveal">
+   <i class="fa-solid fa-shield-halved"></i>
+   <p>Network Security</p>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+ <div class="contact-box reveal">
+  <small style="color:var(--blue);letter-spacing:4px">LET'S CONNECT</small>
+  <h2>GET IN <span>TOUCH</span></h2>
+  <p>
+   Terima kasih sudah mengunjungi portfolio saya.
+   Mari terhubung dan berbagi pengetahuan seputar teknologi.
+  </p>
+
+  <div class="buttons" style="justify-content:center">
+   <!-- GANTI NOMOR WHATSAPP -->
+   <a href="https://wa.me/6281234567890"
+      target="_blank" class="btn btn-primary">
+    <i class="fa-brands fa-whatsapp"></i> WHATSAPP
+   </a>
+
+   <a href="mailto:emailkamu@example.com"
+      class="btn btn-outline">
+    <i class="fa-regular fa-envelope"></i> EMAIL
+   </a>
+  </div>
+
+  <div class="socials">
+   <!-- GANTI LINK INSTAGRAM -->
+   <a href="https://instagram.com/usernamekamu" target="_blank" aria-label="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+   </a>
+   <a href="https://github.com/usernamekamu" target="_blank" aria-label="GitHub">
+    <i class="fa-brands fa-github"></i>
+   </a>
+   <a href="mailto:emailkamu@example.com" aria-label="Email">
+    <i class="fa-regular fa-envelope"></i>
+   </a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <p>© 2026 <span>M BAYU TAQYUDDIN</span></p>
+ <p style="margin-top:8px">DESIGNED WITH PASSION | TECHNICAL COMPUTER & NETWORKING</p>
+</footer>
+
+<a href="#home" class="back-top" id="backTop" aria-label="Kembali ke atas">
+ <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+<script>
+// PRELOADER
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  document.getElementById("loader").style.opacity="0";
+  setTimeout(()=>document.getElementById("loader").style.display="none",600);
+ },700);
+});
+
+// MOBILE MENU
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("open");
+ menuBtn.innerHTML=navLinks.classList.contains("open")
+ ? '<i class="fa-solid fa-xmark"></i>'
+ : '<i class="fa-solid fa-bars"></i>';
+});
+
+document.querySelectorAll(".nav-links a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+  menuBtn.innerHTML='<i class="fa-solid fa-bars"></i>';
+ });
+});
+
+// TYPING EFFECT
+const words=[
+ "TKJ STUDENT",
+ "NETWORK ENTHUSIAST",
+ "WEB DEVELOPER",
+ "FUTURE IT ENGINEER"
+];
+
+let wi=0,ci=0,del=false;
+
+function typing(){
+ const element=document.getElementById("typing");
+ const word=words[wi];
+
+ element.textContent=word.substring(0,ci);
+
+ if(!del && ci<word.length){
+  ci++;
+  setTimeout(typing,90);
+ }else if(del && ci>0){
+  ci--;
+  setTimeout(typing,45);
+ }else{
+  del=!del;
+  if(!del)wi=(wi+1)%words.length;
+  setTimeout(typing,del?1200:300);
+ }
+}
+typing();
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+
+   entry.target.querySelectorAll(".progress span").forEach(bar=>{
+    bar.style.width=bar.dataset.width;
+   });
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// NETWORK INTERACTION
+const nodes=document.querySelectorAll(".net-node");
+const info=document.getElementById("nodeInfo");
+
+nodes.forEach(node=>{
+ node.addEventListener("click",()=>{
+  nodes.forEach(n=>n.classList.remove("active"));
+  node.classList.add("active");
+  info.textContent=node.dataset.info;
+ });
+});
+
+// BACK TO TOP
+const backTop=document.getElementById("backTop");
+
+window.addEventListener("scroll",()=>{
+ backTop.classList.toggle("show",window.scrollY>400);
+});
+
+// MOVING PARTICLES
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+ particles=[];
+
+ let amount=Math.min(65,Math.floor(innerWidth/16));
+
+ for(let i=0;i<amount;i++){
+  particles.push({
+   x:Math.random()*canvas.width,
+   y:Math.random()*canvas.height,
+   vx:(Math.random()-.5)*.5,
+   vy:(Math.random()-.5)*.5
+  });
+ }
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach((p,i)=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+
+  if(p.x<0||p.x>canvas.width)p.vx*=-1;
+  if(p.y<0||p.y>canvas.height)p.vy*=-1;
+
+  ctx.fillStyle="#00c8ff";
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,1.5,0,Math.PI*2);
+  ctx.fill();
+
+  for(let j=i+1;j<particles.length;j++){
+   let q=particles[j];
+   let dx=p.x-q.x;
+   let dy=p.y-q.y;
+   let dist=Math.sqrt(dx*dx+dy*dy);
+
+   if(dist<110){
+    ctx.beginPath();
+    ctx.moveTo(p.x,p.y);
+    ctx.lineTo(q.x,q.y);
+    ctx.strokeStyle=`rgba(0,200,255,${.13*(1-dist/110)})`;
+    ctx.stroke();
+   }
+  }
+ });
+
+ requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize",resize);
+resize();
+animate();
+</script>
+
+</body>
+</html>
